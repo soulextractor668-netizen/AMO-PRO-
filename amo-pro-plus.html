@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMO PRO+ | Official Store & Owner Portal</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #141923;
+      --surface-2: #1c2331;
+      --border: #2a3447;
+      --text: #f3f6fc;
+      --muted: #9aa6bd;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    button.danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+    button.danger:hover { background: var(--danger); color: #fff; }
+    button.success {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+    button.success:hover { background: var(--success); color: #fff; }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card h2, .card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.15rem;
+    }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 0.85rem;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.1rem;
+      margin-top: 1rem;
+    }
+    .product-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      background: #0f131c;
+      border-bottom: 1px solid var(--border);
+    }
+    .product-body {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-login { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .badge-buy { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .badge-return { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+    .hidden { display: none !important; }
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+    .stat-box .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-top: 0.2rem;
+    }
+    .alert {
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid var(--danger);
+      color: #fecaca;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">AMO PRO+ <span>Store</span></div>
+    <div class="nav-tabs">
+      <button id="tabCustomer" class="active" onclick="switchView('customer')">Customer Store</button>
+      <button id="tabOwner" onclick="switchView('owner')">Owner Dashboard</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CUSTOMER VIEW -->
+    <section id="customerView">
+      <div id="customerLoginCard" class="card">
+        <h2>Customer Sign In</h2>
+        <p class="muted" style="margin-bottom: 0.9rem;">Sign in with your name and email to browse products, buy items, and manage returns.</p>
+        <form onsubmit="handleCustomerLogin(event)">
+          <div class="form-row">
+            <div>
+              <label for="custName">Full Name</label>
+              <input id="custName" type="text" placeholder="Enter your name" required />
+            </div>
+            <div>
+              <label for="custEmail">Email or Phone</label>
+              <input id="custEmail" type="text" placeholder="Enter email or phone" required />
+            </div>
+          </div>
+          <button type="submit" class="primary">Enter AMO PRO+ Store</button>
+        </form>
+      </div>
+
+      <div id="customerActiveBar" class="card flex-between hidden">
+        <div>
+          <strong>Welcome, <span id="activeCustName"></span></strong>
+          <div class="muted" id="activeCustContact"></div>
+        </div>
+        <button onclick="logoutCustomer()">Switch / Sign Out</button>
+      </div>
+
+      <div class="card">
+        <div class="flex-between">
+          <h2>Available Products</h2>
+          <span class="muted" id="catalogCount">0 items</span>
+        </div>
+        <div id="customerProductsContainer"></div>
+      </div>
+
+      <div id="customerOrdersCard" class="card hidden">
+        <h2>My Purchases & Returns</h2>
+        <div id="customerOrdersContainer"></div>
+      </div>
+    </section>
+
+    <!-- OWNER VIEW -->
+    <section id="ownerView" class="hidden">
+      <div id="ownerLoginCard" class="card" style="max-width: 440px; margin: 2rem auto;">
+        <h2>Owner Dashboard Login</h2>
+        <p class="muted" style="margin-bottom: 0.9rem;">Restricted access. Only the AMO PRO+ owner can list products, upload images, and view customer logs.</p>
+        <div id="ownerLoginError" class="alert hidden">Incorrect owner password. Please try again.</div>
+        <form onsubmit="handleOwnerLogin(event)">
+          <div style="margin-bottom: 0.9rem;">
+            <label for="ownerPassInput">Owner Password</label>
+            <input id="ownerPassInput" type="password" placeholder="Enter owner password" required />
+          </div>
+          <button type="submit" class="primary" style="width: 100%;">Unlock Owner Dashboard</button>
+        </form>
+      </div>
+
+      <div id="ownerDashboardContent" class="hidden">
+        <div class="card flex-between">
+          <div>
+            <h2>AMO PRO+ Owner Control Center</h2>
+            <p class="muted">Manage your store inventory and monitor real-time customer logins, purchases, and returns.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="danger" onclick="clearAllProducts()">Remove All Items</button>
+            <button onclick="logoutOwner()">Lock Dashboard</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="muted">Listed Products</div>
+            <div class="num" id="statProducts">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">Customer Logins</div>
+            <div class="num" id="statLogins">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">Total Purchases</div>
+            <div class="num" id="statPurchases">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">Total Returns</div>
+            <div class="num" id="statReturns">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Add New Product (Owner Only)</h2>
+          <form onsubmit="handleAddProduct(event)">
+            <div class="form-row">
+              <div>
+                <label for="prodTitle">Product Name</label>
+                <input id="prodTitle" type="text" placeholder="e.g., Wireless Earbuds Pro" required />
+              </div>
+              <div>
+                <label for="prodPrice">Price (LKR / USD)</label>
+                <input id="prodPrice" type="number" step="0.01" min="0" placeholder="e.g., 4500" required />
+              </div>
+              <div>
+                <label for="prodStock">Stock Quantity</label>
+                <input id="prodStock" type="number" min="1" value="10" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="prodImageFile">Upload Product Image</label>
+                <input id="prodImageFile" type="file" accept="image/*" />
+              </div>
+              <div>
+                <label for="prodImageUrl">Or Image URL (Optional)</label>
+                <input id="prodImageUrl" type="url" placeholder="https://..." />
+              </div>
+            </div>
+            <div style="margin-bottom: 0.9rem;">
+              <label for="prodDesc">Product Description</label>
+              <textarea id="prodDesc" rows="2" placeholder="Short description of features, color, or warranty"></textarea>
+            </div>
+            <button type="submit" class="primary">Publish Product to Store</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Current Store Inventory</h2>
+          <div id="ownerProductsContainer"></div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between">
+            <h2>Customer Login, Purchase & Return Logs</h2>
+            <button onclick="exportLogsCSV()">Export Logs (CSV)</button>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Customer</th>
+                  <th>Activity</th>
+                  <th>Product / Details</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="ownerLogsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const OWNER_PIN = "19918552";
+    const STORAGE_KEYS = {
+      PRODUCTS: "amopro_products_v1",
+      ORDERS: "amopro_orders_v1",
+      LOGS: "amopro_logs_v1",
+      CURRENT_CUSTOMER: "amopro_current_customer_v1"
+    };
+
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS) || "[]");
+    let orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || "[]");
+    let logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+    let currentCustomer = JSON.parse(localStorage.getItem(STORAGE_KEYS.CURRENT_CUSTOMER) || "null");
+    let ownerUnlocked = false;
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
+      localStorage.setItem(STORAGE_KEYS.CURRENT_CUSTOMER, JSON.stringify(currentCustomer));
+    }
+
+    function nowStamp() {
+      return new Date().toLocaleString();
+    }
+
+    function addLog(customerName, customerContact, type, details, amount = "-") {
+      logs.unshift({
+        id: Date.now() + Math.random(),
+        time: nowStamp(),
+        customer: `${customerName} (${customerContact})`,
+        type,
+        details,
+        amount
+      });
+      saveAll();
+    }
+
+    function switchView(view) {
+      const isCustomer = view === "customer";
+      document.getElementById("customerView").classList.toggle("hidden", !isCustomer);
+      document.getElementById("ownerView").classList.toggle("hidden", isCustomer);
+      document.getElementById("tabCustomer").classList.toggle("active", isCustomer);
+      document.getElementById("tabOwner").classList.toggle("active", !isCustomer);
+      renderAll();
+    }
+
+    function handleCustomerLogin(e) {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custEmail").value.trim();
+      if (!name || !contact) return;
+      currentCustomer = { name, contact };
+      addLog(name, contact, "LOGIN", "Customer signed in to store");
+      saveAll();
+      renderAll();
+    }
+
+    function logoutCustomer() {
+      currentCustomer = null;
+      saveAll();
+      renderAll();
+    }
+
+    function handleOwnerLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById("ownerPassInput").value.trim();
+      const errBox = document.getElementById("ownerLoginError");
+      if (entered === OWNER_PIN) {
+        ownerUnlocked = true;
+        errBox.classList.add("hidden");
+        document.getElementById("ownerPassInput").value = "";
+        renderAll();
+      } else {
+        errBox.classList.remove("hidden");
+      }
+    }
+
+    function logoutOwner() {
+      ownerUnlocked = false;
+      renderAll();
+    }
+
+    function readImageFile(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddProduct(e) {
+      e.preventDefault();
+      if (!ownerUnlocked) return;
+      const title = document.getElementById("prodTitle").value.trim();
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const stock = parseInt(document.getElementById("prodStock").value, 10);
+      const desc = document.getElementById("prodDesc").value.trim();
+      const fileInput = document.getElementById("prodImageFile");
+      const urlInput = document.getElementById("prodImageUrl").value.trim();
+
+      let imageData = await readImageFile(fileInput.files[0]);
+      if (!imageData && urlInput) imageData = urlInput;
+      if (!imageData) {
+        imageData = "data:image/svg+xml;utf8," + encodeURIComponent(
+          `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250'><rect width='100%' height='100%' fill='#141923'/><text x='50%' y='50%' fill='#9aa6bd' font-family='sans-serif' font-size='18' text-anchor='middle' dominant-baseline='middle'>AMO PRO+ Item</text></svg>`
+        );
+      }
+
+      products.unshift({
+        id: "PROD-" + Date.now(),
+        title,
+        price,
+        stock,
+        desc,
+        image: imageData
+      });
+
+      e.target.reset();
+      saveAll();
+      renderAll();
+    }
+
+    function deleteProduct(id) {
+      if (!ownerUnlocked) return;
+      products = products.filter((p) => p.id !== id);
+      saveAll();
+      renderAll();
+    }
+
+    function clearAllProducts() {
+      if (!ownerUnlocked) return;
+      products = [];
+      saveAll();
+      renderAll();
+    }
+
+    function buyProduct(productId) {
+      if (!currentCustomer) {
+        alert("Please sign in as a customer first to buy products.");
+        return;
+      }
+      const prod = products.find((p) => p.id === productId);
+      if (!prod || prod.stock <= 0) return;
+
+      prod.stock -= 1;
+      const order = {
+        id: "ORD-" + Date.now(),
+        customerName: currentCustomer.name,
+        customerContact: currentCustomer.contact,
+        productId: prod.id,
+        productTitle: prod.title,
+        price: prod.price,
+        status: "Purchased",
+        time: nowStamp()
+      };
+      orders.unshift(order);
+      addLog(
+        currentCustomer.name,
+        currentCustomer.contact,
+        "PURCHASE",
+        `Bought: ${prod.title}`,
+        prod.price.toFixed(2)
+      );
+      saveAll();
+      renderAll();
+    }
+
+    function returnOrder(orderId) {
+      if (!currentCustomer) return;
+      const order = orders.find((o) => o.id === orderId);
+      if (!order || order.status === "Returned") return;
+
+      order.status = "Returned";
+      const prod = products.find((p) => p.id === order.productId);
+      if (prod) prod.stock += 1;
+
+      addLog(
+        currentCustomer.name,
+        currentCustomer.contact,
+        "RETURN",
+        `Returned: ${order.productTitle}`,
+        order.price.toFixed(2)
+      );
+      saveAll();
+      renderAll();
+    }
+
+    function exportLogsCSV() {
+      const rows = [["Time", "Customer", "Activity", "Details", "Amount"]];
+      logs.forEach((l) => rows.push([l.time, l.customer, l.type, l.details, l.amount]));
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "amo-pro-plus-logs.csv";
+      a.click();
+    }
+
+    function renderAll() {
+      // Customer auth UI
+      document.getElementById("customerLoginCard").classList.toggle("hidden", !!currentCustomer);
+      document.getElementById("customerActiveBar").classList.toggle("hidden", !currentCustomer);
+      document.getElementById("customerOrdersCard").classList.toggle("hidden", !currentCustomer);
+      if (currentCustomer) {
+        document.getElementById("activeCustName").textContent = currentCustomer.name;
+        document.getElementById("activeCustContact").textContent = currentCustomer.contact;
+      }
+
+      // Customer catalog
+      document.getElementById("catalogCount").textContent = `${products.length} item${products.length === 1 ? "" : "s"}`;
+      const custProdDiv = document.getElementById("customerProductsContainer");
+      if (products.length === 0) {
+        custProdDiv.innerHTML = `<div class="empty-state">No products are listed yet. Check back soon for new AMO PRO+ arrivals.</div>`;
+      } else {
+        custProdDiv.innerHTML = `<div class="products-grid">${products.map((p) => `
+          <div class="product-card">
+            <img class="product-img" src="${p.image}" alt="${p.title}" />
+            <div class="product-body">
+              <strong>${p.title}</strong>
+              <div class="price">${Number(p.price).toFixed(2)}</div>
+              <div class="muted">${p.desc || "Official AMO PRO+ product"}</div>
+              <div class="muted">Stock: ${p.stock}</div>
+              <button class="primary" style="margin-top:auto;" ${p.stock <= 0 ? "disabled" : ""} onclick="buyProduct('${p.id}')">
+                ${p.stock > 0 ? "Buy Now" : "Out of Stock"}
+              </button>
+            </div>
+          </div>
+        `).join("")}</div>`;
+      }
+
+      // Customer orders
+      if (currentCustomer) {
+        const myOrders = orders.filter(
+          (o) => o.customerName === currentCustomer.name && o.customerContact === currentCustomer.contact
+        );
+        const ordDiv = document.getElementById("customerOrdersContainer");
+        if (myOrders.length === 0) {
+          ordDiv.innerHTML = `<div class="empty-state">You have not purchased any items yet.</div>`;
+        } else {
+          ordDiv.innerHTML = `<table>
+            <thead><tr><th>Time</th><th>Product</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>${myOrders.map((o) => `
+              <tr>
+                <td>${o.time}</td>
+                <td>${o.productTitle}</td>
+                <td>${Number(o.price).toFixed(2)}</td>
+                <td><span class="badge ${o.status === "Returned" ? "badge-return" : "badge-buy"}">${o.status}</span></td>
+                <td>${o.status === "Purchased" ? `<button class="danger" onclick="returnOrder('${o.id}')">Return Item</button>` : "-"}</td>
+              </tr>
+            `).join("")}</tbody>
+          </table>`;
+        }
+      }
+
+      // Owner auth UI
+      document.getElementById("ownerLoginCard").classList.toggle("hidden", ownerUnlocked);
+      document.getElementById("ownerDashboardContent").classList.toggle("hidden", !ownerUnlocked);
+
+      if (ownerUnlocked) {
+        document.getElementById("statProducts").textContent = products.length;
+        document.getElementById("statLogins").textContent = logs.filter((l) => l.type === "LOGIN").length;
+        document.getElementById("statPurchases").textContent = logs.filter((l) => l.type === "PURCHASE").length;
+        document.getElementById("statReturns").textContent = logs.filter((l) => l.type === "RETURN").length;
+
+        const ownProdDiv = document.getElementById("ownerProductsContainer");
+        if (products.length === 0) {
+          ownProdDiv.innerHTML = `<div class="empty-state">Your catalog is currently empty. Use the form above to publish your first product.</div>`;
+        } else {
+          ownProdDiv.innerHTML = `<div class="products-grid">${products.map((p) => `
+            <div class="product-card">
+              <img class="product-img" src="${p.image}" alt="${p.title}" />
+              <div class="product-body">
+                <strong>${p.title}</strong>
+                <div class="price">${Number(p.price).toFixed(2)}</div>
+                <div class="muted">Stock: ${p.stock}</div>
+                <button class="danger" style="margin-top:auto;" onclick="deleteProduct('${p.id}')">Remove Product</button>
+              </div>
+            </div>
+          `).join("")}</div>`;
+        }
+
+        const logsBody = document.getElementById("ownerLogsBody");
+        if (logs.length === 0) {
+          logsBody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center; padding:1.5rem;">No customer activity recorded yet.</td></tr>`;
+        } else {
+          logsBody.innerHTML = logs.map((l) => {
+            const cls = l.type === "LOGIN" ? "badge-login" : l.type === "PURCHASE" ? "badge-buy" : "badge-return";
+            return `<tr>
+              <td>${l.time}</td>
+              <td>${l.customer}</td>
+              <td><span class="badge ${cls}">${l.type}</span></td>
+              <td>${l.details}</td>
+              <td>${l.amount}</td>
+            </tr>`;
+          }).join("");
+        }
+      }
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
